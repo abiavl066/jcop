@@ -1,4 +1,4 @@
-import 'dart:math';
+﻿import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -317,14 +317,14 @@ class _EmployeesDirectorySheetState extends State<EmployeesDirectorySheet> {
               // ── Search & Filter Controls
               Container(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                color: Colors.white,
+                color: const Color.fromARGB(255, 57, 54, 66),
                 child: Column(
                   children: [
                     // Search bar
                     Container(
                       height: 44,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF1F5F9),
+                        color: const Color.fromARGB(255, 38, 45, 77),
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: const Color(0xFFE2E8F0)),
                       ),
@@ -833,7 +833,10 @@ class _EmployeeListCard extends StatelessWidget {
       final dNorm = dept.toLowerCase().replaceAll(RegExp(r'[^a-z0-9؀-ۿ]'), '');
       if (roleSubtitle.isEmpty) {
         roleSubtitle = dept;
-      } else if (jNorm.isNotEmpty && dNorm.isNotEmpty && !jNorm.contains(dNorm) && !dNorm.contains(jNorm)) {
+      } else if (jNorm.isNotEmpty &&
+          dNorm.isNotEmpty &&
+          !jNorm.contains(dNorm) &&
+          !dNorm.contains(jNorm)) {
         roleSubtitle = '$roleSubtitle • $dept';
       }
     }
@@ -894,7 +897,9 @@ class _EmployeeListCard extends StatelessWidget {
                             vertical: 3,
                           ),
                           decoration: BoxDecoration(
-                            color: employee.statusBadgeColor.withValues(alpha: 0.12),
+                            color: employee.statusBadgeColor.withValues(
+                              alpha: 0.12,
+                            ),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
@@ -1449,9 +1454,7 @@ class EmployeeProfileSheet extends StatelessWidget {
           resolvedLat <= 31.5 &&
           resolvedLng >= 30.5 &&
           resolvedLng <= 32.5) {
-        return isArabic
-            ? 'القاهرة، جمهورية مصر العربية'
-            : 'Cairo, Egypt';
+        return isArabic ? 'القاهرة، جمهورية مصر العربية' : 'Cairo, Egypt';
       }
 
       // Alexandria, Egypt
@@ -1555,11 +1558,20 @@ class EmployeeProfileSheet extends StatelessWidget {
     // Construct clean role label without redundant repetition
     String roleLabel = jobTitle;
     if (department.isNotEmpty) {
-      final jNorm = jobTitle.toLowerCase().replaceAll(RegExp(r'[^a-z0-9؀-ۿ]'), '');
-      final dNorm = department.toLowerCase().replaceAll(RegExp(r'[^a-z0-9؀-ۿ]'), '');
+      final jNorm = jobTitle.toLowerCase().replaceAll(
+        RegExp(r'[^a-z0-9؀-ۿ]'),
+        '',
+      );
+      final dNorm = department.toLowerCase().replaceAll(
+        RegExp(r'[^a-z0-9؀-ۿ]'),
+        '',
+      );
       if (roleLabel.isEmpty) {
         roleLabel = department;
-      } else if (jNorm.isNotEmpty && dNorm.isNotEmpty && !jNorm.contains(dNorm) && !dNorm.contains(jNorm)) {
+      } else if (jNorm.isNotEmpty &&
+          dNorm.isNotEmpty &&
+          !jNorm.contains(dNorm) &&
+          !dNorm.contains(jNorm)) {
         roleLabel = roleLabel.isNotEmpty
             ? '$roleLabel • $department'
             : department;
@@ -1833,7 +1845,9 @@ class EmployeeProfileSheet extends StatelessWidget {
                                                 CrossAxisAlignment.start,
                                             children: [
                                               const Padding(
-                                                padding: EdgeInsets.only(top: 1.5),
+                                                padding: EdgeInsets.only(
+                                                  top: 1.5,
+                                                ),
                                                 child: Icon(
                                                   Icons.verified_user_rounded,
                                                   size: 13,
@@ -2252,7 +2266,8 @@ class EmployeeProfileSheet extends StatelessWidget {
                         vertical: 3,
                       ),
                       decoration: BoxDecoration(
-                        color: (badgeColor ?? const Color(0xFF10B981)).withValues(alpha: 0.14),
+                        color: (badgeColor ?? const Color(0xFF10B981))
+                            .withValues(alpha: 0.14),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(

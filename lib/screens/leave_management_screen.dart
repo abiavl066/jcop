@@ -1,4 +1,6 @@
-import 'dart:io';
+import '../utils/file_stub.dart'
+    if (dart.library.io) '../utils/file_native.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -3109,9 +3111,9 @@ class _LeaveManagementScreenState extends State<LeaveManagementScreen>
                             errorBuilder: (context, error, stackTrace) =>
                                 _buildPreviewPlaceholder(isAr, fileName),
                           )
-                        : (localPath != null && File(localPath).existsSync())
-                            ? Image.file(
-                                File(localPath),
+                        : (!kIsWeb && localPath != null && File(localPath).existsSync())
+                            ? buildFileImage(
+                                localPath,
                                 fit: BoxFit.contain,
                                 errorBuilder: (context, error, stackTrace) =>
                                     _buildPreviewPlaceholder(isAr, fileName),

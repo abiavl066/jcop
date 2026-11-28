@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io'
-    show File, InternetAddressType, NetworkInterface, Platform, SocketException;
+import '../utils/io_stub.dart'
+    if (dart.library.io) '../utils/io_native.dart';
 import 'package:flutter/foundation.dart'
     show kIsWeb, defaultTargetPlatform, debugPrint;
 import 'package:http/http.dart' as http;

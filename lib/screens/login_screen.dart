@@ -1,5 +1,7 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
+
 import '../l10n/app_language.dart';
 import '../models/auth_models.dart';
 import '../services/auth_service.dart';
@@ -14,11 +16,7 @@ class LoginScreen extends StatefulWidget {
   final AuthService? authService;
   final ValueChanged<LoginResponse>? onLoginSuccess;
 
-  const LoginScreen({
-    super.key,
-    this.authService,
-    this.onLoginSuccess,
-  });
+  const LoginScreen({super.key, this.authService, this.onLoginSuccess});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -71,7 +69,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _loadSavedCredentials() async {
     final email = await SessionManager.getSavedEmail();
-    if (email != null && email.isNotEmpty && mounted && _emailController.text.isEmpty) {
+    if (email != null &&
+        email.isNotEmpty &&
+        mounted &&
+        _emailController.text.isEmpty) {
       _emailController.text = email;
     }
   }
@@ -309,407 +310,427 @@ class _LoginScreenState extends State<LoginScreen> {
           child: Scaffold(
             backgroundColor: Colors.white,
             body: Stack(
-            children: [
-              // Liquid Ambient Glow Orbs in JCOP 360 Liquid Gold & Midnight Navy
-              Positioned(
-                top: -60,
-                left: -70,
-                child: IgnorePointer(
-                  child: Container(
-                    width: 280,
-                    height: 280,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: RadialGradient(
-                        colors: [
-                          const Color(0xFFD4AF37).withValues(alpha: 0.12),
-                          const Color(0xFFF9DC7A).withValues(alpha: 0.05),
-                          Colors.white.withValues(alpha: 0.0),
-                        ],
+              children: [
+                // Liquid Ambient Glow Orbs in JCOP 360 Liquid Gold & Midnight Navy
+                Positioned(
+                  top: -60,
+                  left: -70,
+                  child: IgnorePointer(
+                    child: Container(
+                      width: 280,
+                      height: 280,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: RadialGradient(
+                          colors: [
+                            const Color(0xFFD4AF37).withValues(alpha: 0.12),
+                            const Color(0xFFF9DC7A).withValues(alpha: 0.05),
+                            Colors.white.withValues(alpha: 0.0),
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-              Positioned(
-                bottom: -60,
-                right: -70,
-                child: IgnorePointer(
-                  child: Container(
-                    width: 300,
-                    height: 300,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: RadialGradient(
-                        colors: [
-                          const Color(0xFF07152B).withValues(alpha: 0.08),
-                          const Color(0xFF133863).withValues(alpha: 0.03),
-                          Colors.white.withValues(alpha: 0.0),
-                        ],
+                Positioned(
+                  bottom: -60,
+                  right: -70,
+                  child: IgnorePointer(
+                    child: Container(
+                      width: 300,
+                      height: 300,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: RadialGradient(
+                          colors: [
+                            const Color(0xFF07152B).withValues(alpha: 0.08),
+                            const Color(0xFF133863).withValues(alpha: 0.03),
+                            Colors.white.withValues(alpha: 0.0),
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-              Positioned(
-                top: 260,
-                right: -40,
-                child: IgnorePointer(
-                  child: Container(
-                    width: 180,
-                    height: 180,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: RadialGradient(
-                        colors: [
-                          const Color(0xFFF9DC7A).withValues(alpha: 0.08),
-                          Colors.white.withValues(alpha: 0.0),
-                        ],
+                Positioned(
+                  top: 260,
+                  right: -40,
+                  child: IgnorePointer(
+                    child: Container(
+                      width: 180,
+                      height: 180,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: RadialGradient(
+                          colors: [
+                            const Color(0xFFF9DC7A).withValues(alpha: 0.08),
+                            Colors.white.withValues(alpha: 0.0),
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
 
-              SafeArea(
-                child: Column(
-                  children: [
-                    // Top Bar with Direct 1-Tap Circular Flag Language Toggle
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(22, 12, 22, 0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          LanguageFlagButton(controller: appLanguageController),
-                        ],
+                SafeArea(
+                  child: Column(
+                    children: [
+                      // Top Bar with Direct 1-Tap Circular Flag Language Toggle
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(22, 12, 22, 0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            LanguageFlagButton(
+                              controller: appLanguageController,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
 
-                    // Scrollable Login Form on Pure White Background
-                    Expanded(
-                      child: Center(
-                        child: SingleChildScrollView(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 22,
-                            vertical: 16,
-                          ),
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 440),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                // Exact Second Uploaded Empora Logo on White Background
-                                const Empora3DLogoHeader(
-                                  size: 112,
-                                  showWordmark: true,
-                                ),
-                                const SizedBox(height: 26),
-
-                                // Liquid Glass Login Card with Logo Gradient Accent
-                                Container(
-                                  padding:
-                                      const EdgeInsets.fromLTRB(24, 28, 24, 26),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(30),
-                                    border: Border.all(
-                                      width: 1.3,
-                                      color: const Color(0xFFE8E2D2),
-                                    ),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: const Color(0xFFD4AF37)
-                                            .withValues(alpha: 0.10),
-                                        blurRadius: 36,
-                                        offset: const Offset(0, 14),
-                                        spreadRadius: -4,
-                                      ),
-                                      BoxShadow(
-                                        color: const Color(0xFF07152B)
-                                            .withValues(alpha: 0.05),
-                                        blurRadius: 24,
-                                        offset: const Offset(0, 8),
-                                        spreadRadius: -2,
-                                      ),
-                                    ],
+                      // Scrollable Login Form on Pure White Background
+                      Expanded(
+                        child: Center(
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 22,
+                              vertical: 16,
+                            ),
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 440),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  // Exact Second Uploaded Empora Logo on White Background
+                                  const Empora3DLogoHeader(
+                                    size: 112,
+                                    showWordmark: true,
                                   ),
-                                  child: Form(
-                                    key: _formKey,
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.stretch,
-                                      children: [
-                                        Text(
-                                          strings.welcomeBack,
-                                          style: EmporaTheme.font(
-                                            isArabic: strings.isAr,
-                                            isHeading: true,
-                                            fontSize: strings.isAr ? 24 : 25,
-                                            fontWeight: FontWeight.w800,
-                                            color: EmporaTheme.textPrimary,
-                                            letterSpacing: strings.isAr ? 0 : -0.3,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 4),
-                                        Text(
-                                          strings.signInSubtitle,
-                                          style: EmporaTheme.font(
-                                            isArabic: strings.isAr,
-                                            fontSize: strings.isAr ? 13.5 : 14,
-                                            fontWeight: FontWeight.w500,
-                                            color: EmporaTheme.textSecondary,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 24),
+                                  const SizedBox(height: 26),
 
-                                        // Email Input (Always LTR so @ and email domains type cleanly in any language/keyboard)
-                                        _FieldLabel(strings.emailLabel, isArabic: strings.isAr),
-                                        const SizedBox(height: 8),
-                                        _EmporaTextField(
-                                          controller: _emailController,
-                                          focusNode: _emailFocusNode,
-                                          hintText: strings.emailHint,
-                                          prefixIcon:
-                                              Icons.alternate_email_rounded,
-                                          keyboardType:
-                                              TextInputType.emailAddress,
-                                          textInputAction: TextInputAction.next,
-                                          textDirection: TextDirection.ltr,
-                                          onFieldSubmitted: (_) =>
-                                              _passwordFocusNode.requestFocus(),
-                                          textAlign: strings.isAr
-                                              ? TextAlign.right
-                                              : TextAlign.left,
-                                          isArabic: strings.isAr,
-                                          errorText: _emailError,
-                                          hasError: _emailError != null,
+                                  // Liquid Glass Login Card with Logo Gradient Accent
+                                  Container(
+                                    padding: const EdgeInsets.fromLTRB(
+                                      24,
+                                      28,
+                                      24,
+                                      26,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(30),
+                                      border: Border.all(
+                                        width: 1.3,
+                                        color: const Color(0xFFE8E2D2),
+                                      ),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: const Color(0xFFD4AF37)
+                                              .withValues(alpha: 0.10),
+                                          blurRadius: 36,
+                                          offset: const Offset(0, 14),
+                                          spreadRadius: -4,
                                         ),
-                                        const SizedBox(height: 18),
-
-                                        // Password Input
-                                        _FieldLabel(strings.passwordLabel, isArabic: strings.isAr),
-                                        const SizedBox(height: 8),
-                                        _EmporaTextField(
-                                          controller: _passwordController,
-                                          focusNode: _passwordFocusNode,
-                                          hintText: strings.passwordHint,
-                                          prefixIcon:
-                                              Icons.lock_outline_rounded,
-                                          obscureText: _obscurePassword,
-                                          textInputAction: TextInputAction.done,
-                                          textDirection: TextDirection.ltr,
-                                          textAlign: strings.isAr
-                                              ? TextAlign.right
-                                              : TextAlign.left,
-                                          isArabic: strings.isAr,
-                                          onFieldSubmitted: (_) =>
-                                              _submitLogin(),
-                                          suffixIcon: IconButton(
-                                            onPressed: () {
-                                              setState(() {
-                                                _obscurePassword =
-                                                    !_obscurePassword;
-                                              });
-                                            },
-                                            icon: Icon(
-                                              _obscurePassword
-                                                  ? Icons.visibility_outlined
-                                                  : Icons
-                                                      .visibility_off_outlined,
-                                              size: 20,
-                                              color: EmporaTheme.textSecondary,
-                                            ),
-                                          ),
-                                          errorText: _passwordError,
-                                          hasError: _passwordError != null,
-                                        ),
-
-                                        const SizedBox(height: 10),
-                                        Align(
-                                          alignment: strings.isAr
-                                              ? Alignment.centerLeft
-                                              : Alignment.centerRight,
-                                          child: TextButton(
-                                            onPressed: _isLoading
-                                                ? null
-                                                : () async {
-                                                    final returnedEmail =
-                                                        await Navigator.of(
-                                                      context,
-                                                    ).push<String>(
-                                                      MaterialPageRoute(
-                                                        builder: (_) =>
-                                                            ForgotPasswordScreen(
-                                                          authService:
-                                                              _authService,
-                                                          initialEmail:
-                                                              _emailController
-                                                                  .text
-                                                                  .trim(),
-                                                        ),
-                                                      ),
-                                                    );
-                                                    if (returnedEmail != null &&
-                                                        returnedEmail
-                                                            .isNotEmpty &&
-                                                        mounted) {
-                                                      _emailController.text =
-                                                          returnedEmail;
-                                                      _passwordController
-                                                          .clear();
-                                                    }
-                                                  },
-                                            style: TextButton.styleFrom(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                horizontal: 6,
-                                                vertical: 4,
-                                              ),
-                                              minimumSize: Size.zero,
-                                              tapTargetSize:
-                                                  MaterialTapTargetSize
-                                                      .shrinkWrap,
-                                            ),
-                                            child: Text(
-                                              strings.isAr
-                                                  ? 'هل نسيت كلمة المرور؟'
-                                                  : 'Forgot Password?',
-                                              style: EmporaTheme.font(
-                                                isArabic: strings.isAr,
-                                                fontSize: 13,
-                                                fontWeight: FontWeight.w700,
-                                                color: EmporaTheme.royalBlue,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-
-                                        const SizedBox(height: 16),
-
-                                        // Gradient Submit Button matching Second Uploaded Logo Colors
-                                        _EmporaGradientSubmitButton(
-                                          isLoading: _isLoading,
-                                          label: strings.signInButton,
-                                          loadingLabel: strings.signingIn,
-                                          isArabic: strings.isAr,
-                                          onPressed: _submitLogin,
+                                        BoxShadow(
+                                          color: const Color(0xFF07152B)
+                                              .withValues(alpha: 0.05),
+                                          blurRadius: 24,
+                                          offset: const Offset(0, 8),
+                                          spreadRadius: -2,
                                         ),
                                       ],
                                     ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+                                    child: Form(
+                                      key: _formKey,
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.stretch,
+                                        children: [
+                                          Text(
+                                            strings.welcomeBack,
+                                            style: EmporaTheme.font(
+                                              isArabic: strings.isAr,
+                                              isHeading: true,
+                                              fontSize: strings.isAr ? 24 : 25,
+                                              fontWeight: FontWeight.w800,
+                                              color: EmporaTheme.textPrimary,
+                                              letterSpacing: strings.isAr
+                                                  ? 0
+                                                  : -0.3,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 4),
+                                          Text(
+                                            strings.signInSubtitle,
+                                            style: EmporaTheme.font(
+                                              isArabic: strings.isAr,
+                                              fontSize: strings.isAr
+                                                  ? 13.5
+                                                  : 14,
+                                              fontWeight: FontWeight.w500,
+                                              color: EmporaTheme.textSecondary,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 24),
 
-              // Floating Top Alert with Close Button and 3-second Auto-Hide
-              if (_topAlertMessage != null)
-                Positioned(
-                  top: 14,
-                  left: 18,
-                  right: 18,
-                  child: SafeArea(
-                    bottom: false,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 11,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFFECEF),
-                        borderRadius: BorderRadius.circular(18),
-                        border: Border.all(
-                          color: const Color(0xFFFDA4AF),
-                          width: 1.3,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color:
-                                const Color(0xFFE11D48).withValues(alpha: 0.14),
-                            blurRadius: 22,
-                            offset: const Offset(0, 8),
-                            spreadRadius: -2,
-                          ),
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.04),
-                            blurRadius: 10,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        textDirection: strings.isAr
-                            ? TextDirection.rtl
-                            : TextDirection.ltr,
-                        children: [
-                          Container(
-                            width: 32,
-                            height: 32,
-                            decoration: const BoxDecoration(
-                              color: Color(0xFFFEE2E2),
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(
-                              Icons.error_outline_rounded,
-                              color: Color(0xFFE11D48),
-                              size: 19,
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Text(
-                              _topAlertMessage!,
-                              textDirection: strings.isAr
-                                  ? TextDirection.rtl
-                                  : TextDirection.ltr,
-                              textAlign: strings.isAr
-                                  ? TextAlign.right
-                                  : TextAlign.left,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: EmporaTheme.font(
-                                isArabic: strings.isAr,
-                                fontSize: strings.isAr ? 13 : 13.5,
-                                color: const Color(0xFFBE123C),
-                                fontWeight: FontWeight.w700,
-                                height: 1.25,
+                                          // Email Input (Always LTR so @ and email domains type cleanly in any language/keyboard)
+                                          _FieldLabel(
+                                            strings.emailLabel,
+                                            isArabic: strings.isAr,
+                                          ),
+                                          const SizedBox(height: 8),
+                                          _EmporaTextField(
+                                            controller: _emailController,
+                                            focusNode: _emailFocusNode,
+                                            hintText: strings.emailHint,
+                                            prefixIcon:
+                                                Icons.alternate_email_rounded,
+                                            keyboardType:
+                                                TextInputType.emailAddress,
+                                            textInputAction:
+                                                TextInputAction.next,
+                                            textDirection: TextDirection.ltr,
+                                            onFieldSubmitted: (_) =>
+                                                _passwordFocusNode
+                                                    .requestFocus(),
+                                            textAlign: strings.isAr
+                                                ? TextAlign.right
+                                                : TextAlign.left,
+                                            isArabic: strings.isAr,
+                                            errorText: _emailError,
+                                            hasError: _emailError != null,
+                                          ),
+                                          const SizedBox(height: 18),
+
+                                          // Password Input
+                                          _FieldLabel(
+                                            strings.passwordLabel,
+                                            isArabic: strings.isAr,
+                                          ),
+                                          const SizedBox(height: 8),
+                                          _EmporaTextField(
+                                            controller: _passwordController,
+                                            focusNode: _passwordFocusNode,
+                                            hintText: strings.passwordHint,
+                                            prefixIcon:
+                                                Icons.lock_outline_rounded,
+                                            obscureText: _obscurePassword,
+                                            textInputAction:
+                                                TextInputAction.done,
+                                            textDirection: TextDirection.ltr,
+                                            textAlign: strings.isAr
+                                                ? TextAlign.right
+                                                : TextAlign.left,
+                                            isArabic: strings.isAr,
+                                            onFieldSubmitted: (_) =>
+                                                _submitLogin(),
+                                            suffixIcon: IconButton(
+                                              onPressed: () {
+                                                setState(() {
+                                                  _obscurePassword =
+                                                      !_obscurePassword;
+                                                });
+                                              },
+                                              icon: Icon(
+                                                _obscurePassword
+                                                    ? Icons.visibility_outlined
+                                                    : Icons
+                                                          .visibility_off_outlined,
+                                                size: 20,
+                                                color:
+                                                    EmporaTheme.textSecondary,
+                                              ),
+                                            ),
+                                            errorText: _passwordError,
+                                            hasError: _passwordError != null,
+                                          ),
+
+                                          const SizedBox(height: 10),
+                                          Align(
+                                            alignment: strings.isAr
+                                                ? Alignment.centerLeft
+                                                : Alignment.centerRight,
+                                            child: TextButton(
+                                              onPressed: _isLoading
+                                                  ? null
+                                                  : () async {
+                                                      final returnedEmail =
+                                                          await Navigator.of(
+                                                            context,
+                                                          ).push<String>(
+                                                            MaterialPageRoute(
+                                                              builder: (_) => ForgotPasswordScreen(
+                                                                authService:
+                                                                    _authService,
+                                                                initialEmail:
+                                                                    _emailController
+                                                                        .text
+                                                                        .trim(),
+                                                              ),
+                                                            ),
+                                                          );
+                                                      if (returnedEmail !=
+                                                              null &&
+                                                          returnedEmail
+                                                              .isNotEmpty &&
+                                                          mounted) {
+                                                        _emailController.text =
+                                                            returnedEmail;
+                                                        _passwordController
+                                                            .clear();
+                                                      }
+                                                    },
+                                              style: TextButton.styleFrom(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                      horizontal: 6,
+                                                      vertical: 4,
+                                                    ),
+                                                minimumSize: Size.zero,
+                                                tapTargetSize:
+                                                    MaterialTapTargetSize
+                                                        .shrinkWrap,
+                                              ),
+                                              child: Text(
+                                                strings.isAr
+                                                    ? 'هل نسيت كلمة المرور؟'
+                                                    : 'Forgot Password?',
+                                                style: EmporaTheme.font(
+                                                  isArabic: strings.isAr,
+                                                  fontSize: 13,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: EmporaTheme.royalBlue,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+
+                                          const SizedBox(height: 16),
+
+                                          // Gradient Submit Button matching Second Uploaded Logo Colors
+                                          _EmporaGradientSubmitButton(
+                                            isLoading: _isLoading,
+                                            label: strings.signInButton,
+                                            loadingLabel: strings.signingIn,
+                                            isArabic: strings.isAr,
+                                            onPressed: _submitLogin,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ),
-                          const SizedBox(width: 8),
-                          InkWell(
-                            onTap: _dismissTopAlert,
-                            borderRadius: BorderRadius.circular(16),
-                            child: Container(
-                              width: 28,
-                              height: 28,
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.85),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                // Floating Top Alert with Close Button and 3-second Auto-Hide
+                if (_topAlertMessage != null)
+                  Positioned(
+                    top: 14,
+                    left: 18,
+                    right: 18,
+                    child: SafeArea(
+                      bottom: false,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 11,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFFECEF),
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(
+                            color: const Color(0xFFFDA4AF),
+                            width: 1.3,
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: const Color(0xFFE11D48)
+                                  .withValues(alpha: 0.14),
+                              blurRadius: 22,
+                              offset: const Offset(0, 8),
+                              spreadRadius: -2,
+                            ),
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.04),
+                              blurRadius: 10,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          textDirection: strings.isAr
+                              ? TextDirection.rtl
+                              : TextDirection.ltr,
+                          children: [
+                            Container(
+                              width: 32,
+                              height: 32,
+                              decoration: const BoxDecoration(
+                                color: Color(0xFFFEE2E2),
                                 shape: BoxShape.circle,
                               ),
                               child: const Icon(
-                                Icons.close_rounded,
+                                Icons.error_outline_rounded,
                                 color: Color(0xFFE11D48),
-                                size: 16,
+                                size: 19,
                               ),
                             ),
-                          ),
-                        ],
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                _topAlertMessage!,
+                                textDirection: strings.isAr
+                                    ? TextDirection.rtl
+                                    : TextDirection.ltr,
+                                textAlign: strings.isAr
+                                    ? TextAlign.right
+                                    : TextAlign.left,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: EmporaTheme.font(
+                                  isArabic: strings.isAr,
+                                  fontSize: strings.isAr ? 13 : 13.5,
+                                  color: const Color(0xFFBE123C),
+                                  fontWeight: FontWeight.w700,
+                                  height: 1.25,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            InkWell(
+                              onTap: _dismissTopAlert,
+                              borderRadius: BorderRadius.circular(16),
+                              child: Container(
+                                width: 28,
+                                height: 28,
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withValues(alpha: 0.85),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(
+                                  Icons.close_rounded,
+                                  color: Color(0xFFE11D48),
+                                  size: 16,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
-        ),
-      );
-    },
+        );
+      },
     );
   }
 }
@@ -817,34 +838,24 @@ class _EmporaTextField extends StatelessWidget {
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
           borderSide: BorderSide(
-            color: hasError
-                ? const Color(0xFFF43F5E)
-                : const Color(0xFFE2E8F0),
+            color: hasError ? const Color(0xFFF43F5E) : const Color(0xFFE2E8F0),
             width: hasError ? 1.4 : 1.2,
           ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
           borderSide: BorderSide(
-            color: hasError
-                ? const Color(0xFFF43F5E)
-                : const Color(0xFFD4AF37),
+            color: hasError ? const Color(0xFFF43F5E) : const Color(0xFFD4AF37),
             width: 1.6,
           ),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(
-            color: Color(0xFFF43F5E),
-            width: 1.4,
-          ),
+          borderSide: const BorderSide(color: Color(0xFFF43F5E), width: 1.4),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(
-            color: Color(0xFFF43F5E),
-            width: 1.6,
-          ),
+          borderSide: const BorderSide(color: Color(0xFFF43F5E), width: 1.6),
         ),
       ),
     );
@@ -878,17 +889,18 @@ class _EmporaGradientSubmitButton extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
             gradient: const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
               colors: [
-                Color(0xFF07152B),
-                Color(0xFF0C2340),
-                Color(0xFF133863),
+                Color(0xFF082446),
+                Color(0xFF102A4D),
+                Color(0xFF091F3C),
               ],
+              stops: [0.0, 0.5, 1.0],
             ),
             border: Border.all(
               color: const Color(0xFFD4AF37).withValues(alpha: 0.65),
-              width: 1.4,
+              width: 1.8,
             ),
             boxShadow: [
               BoxShadow(
@@ -913,8 +925,9 @@ class _EmporaGradientSubmitButton extends StatelessWidget {
                         height: 20,
                         child: CircularProgressIndicator(
                           strokeWidth: 2.5,
-                          valueColor:
-                              AlwaysStoppedAnimation<Color>(Color(0xFFF9DC7A)),
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            Color(0xFFF9DC7A),
+                          ),
                         ),
                       ),
                       const SizedBox(width: 12),

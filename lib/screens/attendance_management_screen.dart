@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:math' as math;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
@@ -693,7 +693,11 @@ class _AttendanceManagementScreenState
         'date': dateStr,
         'checkIn': now.toIso8601String(),
         'attendanceStatus': 'present',
-        'device': Platform.isIOS ? 'iPhone Mobile App' : 'Android Mobile App',
+        'device': kIsWeb
+            ? 'Web Browser'
+            : (defaultTargetPlatform == TargetPlatform.iOS
+                ? 'iPhone Mobile App'
+                : 'Android Mobile App'),
         'ipAddress': ip,
         if (_currentPosition != null)
           'gps': '${_currentPosition!.latitude},${_currentPosition!.longitude}',
@@ -2315,30 +2319,43 @@ class _AttendanceManagementScreenState
                   SizedBox(
                     width: double.infinity,
                     height: 50,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: canCheckOut
-                            ? const Color(0xFFEF4444)
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16),
+                        gradient: canCheckOut
+                            ? const LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [
+                                  Color(0xFFC60000),
+                                  Color(0xFF590101),
+                                ],
+                                stops: [0.0, 1.0],
+                              )
+                            : null,
+                        color: canCheckOut
+                            ? null
                             : (isDark
                                 ? Colors.white12
                                 : const Color(0xFFCBD5E1)),
-                        foregroundColor: canCheckOut
-                            ? Colors.white
-                            : (isDark
-                                ? Colors.white38
-                                : const Color(0xFF64748B)),
-                        disabledBackgroundColor: isDark
-                            ? Colors.white12
-                            : const Color(0xFFCBD5E1),
-                        disabledForegroundColor: isDark
-                            ? Colors.white38
-                            : const Color(0xFF64748B),
-                        elevation: canCheckOut ? 3 : 0,
-                        shadowColor:
-                            const Color(0xFFEF4444).withValues(alpha: 0.4),
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16)),
                       ),
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.transparent,
+                          foregroundColor: canCheckOut
+                              ? Colors.white
+                              : (isDark
+                                  ? Colors.white38
+                                  : const Color(0xFF64748B)),
+                          disabledBackgroundColor: Colors.transparent,
+                          disabledForegroundColor: isDark
+                              ? Colors.white38
+                              : const Color(0xFF64748B),
+                          elevation: 0,
+                          shadowColor: Colors.transparent,
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16)),
+                        ),
                       onPressed: canCheckOut ? _handleCheckOut : null,
                       child: _isActionLoading
                           ? const SizedBox(
@@ -2379,6 +2396,7 @@ class _AttendanceManagementScreenState
                                 ),
                               ],
                             ),
+                    ),
                     ),
                   ),
                   if (!canCheckOut && !_isActionLoading && !isRemote) ...[
@@ -4106,7 +4124,12 @@ class _AttendanceManagementScreenState
                             ),
                             _buildDetailRow(
                               isAr ? 'الجهاز المستخدم' : 'Device',
-                              item['device']?.toString() ?? (Platform.isIOS ? 'iPhone Mobile App' : 'Android Mobile App'),
+                              item['device']?.toString() ??
+                                  (kIsWeb
+                                      ? 'Web Browser'
+                                      : (defaultTargetPlatform == TargetPlatform.iOS
+                                          ? 'iPhone Mobile App'
+                                          : 'Android Mobile App')),
                               isDark,
                               isAr,
                             ),

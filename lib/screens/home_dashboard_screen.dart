@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
@@ -2941,68 +2941,6 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen>
                     ],
                   ),
                   const SizedBox(height: 10),
-                  GridView.count(
-                    crossAxisCount: 2,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    mainAxisSpacing: 12,
-                    crossAxisSpacing: 12,
-                    childAspectRatio: 1.52,
-                    children: [
-                      _KpiCountCard(
-                        label: strings.employeesCountLabel,
-                        count: _counts.employees,
-                        isLoading: _loadingCounts,
-                        icon: Icons.people_alt_rounded,
-                        color: EmporaTheme.magentaViolet,
-                        isArabic: isAr,
-                        onTap: _openEmployeesDirectory,
-                      ),
-                      _KpiCountCard(
-                        label: strings.branchesCountLabel,
-                        count:
-                            (_branchesList != null &&
-                                _branchesList!.success &&
-                                _branchesList!.total > 0)
-                            ? _branchesList!.total
-                            : _counts.branches,
-                        isLoading: _loadingCounts,
-                        icon: Icons.storefront_rounded,
-                        color: EmporaTheme.electricPurple,
-                        isArabic: isAr,
-                        onTap: _openBranchesCatalog,
-                      ),
-                      _KpiCountCard(
-                        label: strings.departmentsCountLabel,
-                        count:
-                            (_departmentsList != null &&
-                                _departmentsList!.success &&
-                                _departmentsList!.total > 0)
-                            ? _departmentsList!.total
-                            : _counts.departments,
-                        isLoading: _loadingCounts,
-                        icon: Icons.account_tree_rounded,
-                        color: EmporaTheme.royalBlue,
-                        isArabic: isAr,
-                        onTap: _openDepartmentsCatalog,
-                      ),
-                      _KpiCountCard(
-                        label: strings.positionsCountLabel,
-                        count:
-                            (_positionsList != null &&
-                                _positionsList!.success &&
-                                _positionsList!.total > 0)
-                            ? _positionsList!.total
-                            : _counts.positions,
-                        isLoading: _loadingCounts,
-                        icon: Icons.work_history_rounded,
-                        color: EmporaTheme.luminousCyan,
-                        isArabic: isAr,
-                        onTap: _openPositionsCatalog,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
                   // 5th KPI Count Card: Work Shifts
                   _buildShiftsKpiBanner(strings: strings, isAr: isAr),
                 ],
@@ -6934,7 +6872,11 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen>
                   borderRadius: BorderRadius.circular(14),
                   gradient: isCheckedIn && !isCheckedOut
                       ? const LinearGradient(
-                          colors: [Color(0xFF991B1B), Color(0xFFE11D48)],
+                          colors: [
+                            Color.fromARGB(255, 14, 32, 59),
+                            Color.fromARGB(255, 10, 21, 83),
+                            Color.fromARGB(255, 2, 8, 37),
+                          ],
                         )
                       : EmporaTheme.brandGradient,
                   border: Border.all(
@@ -7101,7 +7043,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen>
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: isCheckedIn && !isCheckedOut
-                            ? const Color(0xFFE11D48)
+                            ? const Color.fromARGB(255, 143, 14, 14)
                             : (isCheckedOut
                                   ? const Color(0xFF1E40AF)
                                   : const Color(0xFF0C2340)),
@@ -7205,24 +7147,18 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen>
                     child: Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(18),
-                        gradient: EmporaTheme.buttonGradient,
+                        color: const Color(0xFFD4AF37),
                         border: Border.all(
                           color: const Color(0xFFD4AF37)
-                              .withValues(alpha: 0.70),
+                              .withValues(alpha: 0.85),
                           width: 1.3,
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF07152B)
-                                .withValues(alpha: 0.35),
-                            blurRadius: 18,
-                            offset: const Offset(0, 8),
-                          ),
-                          BoxShadow(
                             color: const Color(0xFFD4AF37)
-                                .withValues(alpha: 0.22),
-                            blurRadius: 14,
-                            offset: const Offset(0, 4),
+                                .withValues(alpha: 0.35),
+                            blurRadius: 16,
+                            offset: const Offset(0, 6),
                           ),
                         ],
                       ),
@@ -7239,11 +7175,12 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen>
                                 Container(
                                   padding: const EdgeInsets.all(5),
                                   decoration: BoxDecoration(
-                                    color: Colors.white.withValues(alpha: 0.18),
+                                    color: Colors.white.withValues(alpha: 0.22),
                                     shape: BoxShape.circle,
                                     border: Border.all(
-                                      color: const Color(0xFFD4AF37)
-                                          .withValues(alpha: 0.40),
+                                      color: Colors.white.withValues(
+                                        alpha: 0.45,
+                                      ),
                                       width: 1,
                                     ),
                                   ),
@@ -7277,25 +7214,25 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen>
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(18),
                         gradient: const LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
                           colors: [
-                            Color(0xFF07152B),
-                            Color(0xFF881337),
-                            Color(0xFFBE123C),
+                            Color.fromARGB(255, 143, 17, 17),
+                            Color.fromARGB(255, 75, 4, 4),
                           ],
+                          stops: [0.0, 1.0],
                         ),
                         border: Border.all(
-                          color: const Color(0xFFFDA4AF)
-                              .withValues(alpha: 0.65),
+                          color: const Color(0xFFC60000)
+                              .withValues(alpha: 0.70),
                           width: 1.3,
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFFBE123C)
+                            color: const Color(0xFF590101)
                                 .withValues(alpha: 0.35),
-                            blurRadius: 18,
-                            offset: const Offset(0, 8),
+                            blurRadius: 16,
+                            offset: const Offset(0, 6),
                           ),
                         ],
                       ),
@@ -7314,6 +7251,12 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen>
                                   decoration: BoxDecoration(
                                     color: Colors.white.withValues(alpha: 0.22),
                                     shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: Colors.white.withValues(
+                                        alpha: 0.45,
+                                      ),
+                                      width: 1,
+                                    ),
                                   ),
                                   child: const Icon(
                                     Icons.logout_rounded,
@@ -8814,9 +8757,12 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen>
                                               'checkIn': now.toIso8601String(),
                                               'attendanceStatus':
                                                   selectedStatus,
-                                              'device': Platform.isIOS
-                                                  ? 'iPhone Mobile App'
-                                                  : 'Android Mobile App',
+                                              'device': kIsWeb
+                                                  ? 'Web Browser'
+                                                  : (defaultTargetPlatform ==
+                                                            TargetPlatform.iOS
+                                                        ? 'iPhone Mobile App'
+                                                        : 'Android Mobile App'),
                                               'ipAddress':
                                                   await GeofenceService.getPublicIp(),
                                               if (gpsCoordinates != null)
@@ -14538,164 +14484,6 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen>
                       ),
                     ),
                     const SizedBox(height: 18),
-                  ],
-
-                  // 2. Executive KPI Cards Grid (Image 4 style: 2-column cards with counts & chevrons)
-                  if (isOverview) ...[
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Container(
-                              width: 3.5,
-                              height: 16,
-                              decoration: BoxDecoration(
-                                color: EmporaTheme.royalBlue,
-                                borderRadius: BorderRadius.circular(2),
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              isAr
-                                  ? 'الهيكل والوحدات المؤسسية'
-                                  : 'Enterprise Units & Operations',
-                              style: EmporaTheme.font(
-                                isArabic: isAr,
-                                isHeading: true,
-                                fontSize: 15,
-                                fontWeight: FontWeight.w800,
-                                color: const Color(0xFF0F172A),
-                              ),
-                            ),
-                            const Spacer(),
-                            Text(
-                              isAr
-                                  ? 'اضغط لعرض القائمة'
-                                  : 'Tap card to view list',
-                              style: EmporaTheme.font(
-                                isArabic: isAr,
-                                fontSize: 11.5,
-                                color: const Color(0xFF94A3B8),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 12),
-                        GridView.count(
-                          crossAxisCount: 2,
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          mainAxisSpacing: 12,
-                          crossAxisSpacing: 12,
-                          childAspectRatio: 1.52,
-                          children: [
-                            _KpiCountCard(
-                              label: strings.employeesCountLabel,
-                              count:
-                                  (_employeesList != null &&
-                                      _employeesList!.success &&
-                                      _employeesList!.total > 0)
-                                  ? _employeesList!.total
-                                  : _counts.employees,
-                              isLoading:
-                                  _loadingEmployeesList || _loadingCounts,
-                              icon: Icons.people_alt_rounded,
-                              color: EmporaTheme.magentaViolet,
-                              isArabic: isAr,
-                              onTap: _openEmployeesDirectory,
-                            ),
-                            _KpiCountCard(
-                              label: strings.branchesCountLabel,
-                              count:
-                                  (_branchesList != null &&
-                                      _branchesList!.success &&
-                                      _branchesList!.total > 0)
-                                  ? _branchesList!.total
-                                  : _counts.branches,
-                              isLoading: _loadingBranches,
-                              icon: Icons.storefront_rounded,
-                              color: EmporaTheme.electricPurple,
-                              isArabic: isAr,
-                              onTap: () =>
-                                  setState(() => _companyFilterIndex = 1),
-                            ),
-                            _KpiCountCard(
-                              label: strings.departmentsCountLabel,
-                              count:
-                                  (_departmentsList != null &&
-                                      _departmentsList!.success &&
-                                      _departmentsList!.total > 0)
-                                  ? _departmentsList!.total
-                                  : _counts.departments,
-                              isLoading: _loadingDepartments,
-                              icon: Icons.account_tree_rounded,
-                              color: EmporaTheme.royalBlue,
-                              isArabic: isAr,
-                              onTap: () =>
-                                  setState(() => _companyFilterIndex = 2),
-                            ),
-                            _KpiCountCard(
-                              label: strings.positionsCountLabel,
-                              count:
-                                  (_positionsList != null &&
-                                      _positionsList!.success &&
-                                      _positionsList!.total > 0)
-                                  ? _positionsList!.total
-                                  : _counts.positions,
-                              isLoading: _loadingPositions,
-                              icon: Icons.work_history_rounded,
-                              color: EmporaTheme.luminousCyan,
-                              isArabic: isAr,
-                              onTap: () =>
-                                  setState(() => _companyFilterIndex = 3),
-                            ),
-                            /*
-                            _KpiCountCard(
-                              label: isAr ? 'عقود العمل' : 'Contracts',
-                              count: _contractsList?.total ?? _contractsList?.data.length,
-                              isLoading: _loadingContracts,
-                              icon: Icons.assignment_turned_in_rounded,
-                              color: const Color(0xFF0D9488),
-                              isArabic: isAr,
-                              onTap: () => setState(() => _companyFilterIndex = 1),
-                            ),
-                            _KpiCountCard(
-                              label: isAr ? 'الوثائق الرسمية' : 'Documents',
-                              count: _documentsList?.counts.total ?? _documentsList?.total ?? _documentsList?.data.length,
-                              isLoading: _loadingDocuments,
-                              icon: Icons.folder_shared_rounded,
-                              color: const Color(0xFF2563EB),
-                              isArabic: isAr,
-                              onTap: _openDocumentsPage,
-                            ),
-                            _KpiCountCard(
-                              label: isAr ? 'الأهداف والـ OKRs' : 'Goals & OKRs',
-                              count: _goalsList?.counts.total ?? _goalsList?.total ?? _goalsList?.data.length,
-                              isLoading: _loadingGoals,
-                              icon: Icons.track_changes_rounded,
-                              color: const Color(0xFFF59E0B),
-                              isArabic: isAr,
-                              onTap: () => setState(() => _companyFilterIndex = 3),
-                            ),
-                            */
-                            _KpiCountCard(
-                              label: isAr ? 'الورديات' : 'Shifts',
-                              count:
-                                  _shiftsList?.total ??
-                                  _shiftsList?.data.length,
-                              isLoading: _loadingShifts,
-                              icon: Icons.schedule_rounded,
-                              color: const Color(0xFF6366F1),
-                              isArabic: isAr,
-                              onTap: () =>
-                                  setState(() => _companyFilterIndex = 4),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 18),
-                      ],
-                    ),
                   ],
 
                   /*
